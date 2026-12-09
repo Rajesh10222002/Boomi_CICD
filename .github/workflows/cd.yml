@@ -217,6 +217,10 @@ jobs:
     runs-on: ${{ fromJSON(vars.EXT_RUNNER_LABELS || '["self-hosted"]') }}
     steps:
       - uses: actions/checkout@v4
+      # Pin Python so the self-hosted runner's own (possibly too-new) Python doesn't matter.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Plan PD extensions
@@ -360,6 +364,10 @@ jobs:
     runs-on: ${{ fromJSON(vars.EXT_RUNNER_LABELS || '["self-hosted"]') }}
     steps:
       - uses: actions/checkout@v4
+      # Pin Python so the self-hosted runner's own (possibly too-new) Python doesn't matter.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Apply PD extensions
